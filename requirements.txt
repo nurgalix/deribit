@@ -9,3 +9,6 @@ aiohttp
 pydantic-settings
 python-dotenv
 greenlet
+pytest
+pytest-asyncio
+httpx
