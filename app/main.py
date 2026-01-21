@@ -32,7 +32,6 @@ async def get_all_prices(
         ticker: str = Query(..., description="Currency ticker (e.g. btc_usd)"),
         db: AsyncSession = Depends(get_db)
 ):
-    # SELECT * FROM crypto_prices WHERE ticker = '...'
     query = select(CryptoPrice).where(CryptoPrice.ticker == ticker)
     result = await db.execute(query)
     return result.scalars().all()
