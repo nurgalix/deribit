@@ -1,0 +1,22 @@
+# Python garbage
+__pycache__/
+*.py[cod]
+*$py.class
+
+.env
+
+# Virtual Environment
+.venv/
+venv/
+env/
+
+# IDE settings
+.idea/
+.vscode/
+
+# Docker volumes
+postgres_data/
+
+# Celery
+celerybeat-schedule.db
+celerybeat.pid

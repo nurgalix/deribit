@@ -1,0 +1,11 @@
+fastapi
+uvicorn
+sqlalchemy
+asyncpg
+psycopg2-binary
+celery
+redis
+aiohttp
+pydantic-settings
+python-dotenv
+greenlet

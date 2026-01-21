@@ -1,0 +1,68 @@
+version: '3.8'
+
+services:
+  # 1. База данных
+  db:
+    image: postgres:15
+    restart: always
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: deribit_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  # 2. Redis (брокер сообщений)
+  redis:
+    image: redis:7
+    restart: always
+    ports:
+      - "6379:6379"
+
+  # 3.  Web API (FastAPI)
+  web:
+    build: .
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    environment:
+      - DB_HOST=db
+      - DB_USER=postgres
+      - DB_PASSWORD=postgres
+      - DB_PORT=5432
+      - DB_NAME=deribit_db
+      - REDIS_URL=redis://redis:6379/0
+      - DERIBIT_URL=https://www.deribit.com/api/v2
+
+  # 4. Celery Worker (Фоновые задачи)
+  worker:
+    build: .
+    command: celery -A app.tasks.celery_app worker --beat --loglevel=info
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    environment:
+      - DB_HOST=db
+      - DB_USER=postgres
+      - DB_PASSWORD=postgres
+      - DB_PORT=5432
+      - DB_NAME=deribit_db
+      - REDIS_URL=redis://redis:6379/0
+      - DERIBIT_URL=https://www.deribit.com/api/v2
+
+volumes:
+  postgres_data:

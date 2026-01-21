@@ -1,0 +1,15 @@
+import datetime
+from dataclasses import Field
+
+from sqlalchemy import Column, Integer, String, Float, BigInteger
+from sqlalchemy.orm import declarative_base
+
+Base = declarative_base()
+
+class CryptoPrice(Base):
+    __tablename__ = "crypto_price"
+
+    id = Column(Integer, primary_key=True, index=True)
+    ticker = Column(String, index=True, nullable=False)
+    price = Column(Float, nullable=False)
+    timestamp = Column(BigInteger, nullable=False)
