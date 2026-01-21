@@ -11,6 +11,8 @@
     * Получения всех сохраненных данных по валюте.
     * Получения последней актуальной цены.
     * Фильтрации данных по временному диапазону.
+4. **Есть тесты для проверки эндпойнтов**
+
 
 ## Технический стек
 
@@ -29,7 +31,7 @@
 Проект полностью докеризирован. Для запуска вам понадобится только [Docker](https://www.docker.com/) и [Docker Compose](https://docs.docker.com/compose/).
 
 ### 1. Клонирование репозитория
-```bash
+
 git clone https://gitlab.com/nuraly.nurgali-group/deribit-price-tracker.git
 cd deribit-price-tracker
 
